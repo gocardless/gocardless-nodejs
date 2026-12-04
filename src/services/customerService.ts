@@ -228,6 +228,12 @@ interface CustomerUpdateRequest {
   swedish_identity_number?: string;
 }
 
+interface CustomerSubmitDateOfBirthRequest {
+  // Customer's date of birth, in ISO 8601 format (YYYY-MM-DD).
+
+  date_of_birth: string;
+}
+
 export class CustomerService {
   private api: Api;
 
@@ -354,6 +360,31 @@ export class CustomerService {
       method: 'delete',
       urlParameters,
 
+      payloadKey: null,
+      fetch: null,
+      customHeaders,
+    };
+
+    const response = await this.api.request(requestParams);
+    const formattedResponse: CustomerResponse = {
+      ...response.body['customers'],
+      __response__: response.__response__,
+    };
+
+    return formattedResponse;
+  }
+
+  public async submitDateOfBirth(
+    identity: string,
+    requestParameters?: Partial<CustomerSubmitDateOfBirthRequest>,
+    customHeaders: Types.JsonMap = {},
+  ): Promise<CustomerResponse> {
+    const urlParameters = [{ key: 'identity', value: identity }];
+    const requestParams = {
+      path: '/customers/:identity/date_of_birth',
+      method: 'post',
+      urlParameters,
+      requestParameters,
       payloadKey: null,
       fetch: null,
       customHeaders,
