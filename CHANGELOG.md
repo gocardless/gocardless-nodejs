@@ -1,6 +1,12 @@
 <!-- This file is generated, please add to it using `knope document-change` in the client-library-templates repo -->
 # Changelog
 
+## 11.10.0 (2026-12-04)
+
+### Features
+
+- Add `POST /customers/{id}/date_of_birth` to submit a customer's date of birth in response to a `request_for_information_required` event
+
 ## 11.9.1 (2026-12-04)
 
 ### Fixes
