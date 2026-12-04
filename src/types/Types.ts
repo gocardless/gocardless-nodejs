@@ -145,7 +145,7 @@ export enum BankAccountHolderVerificationStatus {
 
 /** Type for a bankauthorisation resource. */
 export type BankAuthorisation = {
-  // Type of authorisation, can be either 'mandate' or 'payment'.
+  // Type of authorisation, can be 'mandate', 'payment' or 'ais'.
   authorisation_type?: `${BankAuthorisationAuthorisationType}`;
 
   // Fixed timestamp
@@ -218,6 +218,7 @@ export type BankAuthorisationCreateRequestLinks = {
 export enum BankAuthorisationAuthorisationType {
   Mandate = 'mandate',
   Payment = 'payment',
+  Ais = 'ais',
 }
 
 /** Type for a bankauthorisationlinks resource. */
@@ -261,8 +262,8 @@ export type BankDetailsLookup = {
   // account holder's bank not participating in the verification scheme, the
   // account not being eligible for verification (e.g. the account holder has
   // opted out), or the bank details not being resolvable, among others.
-  // - `null`: Verification was not triggered. Either PNV is not supported for
-  // the scheme, or PNV feature is disabled for your organisation.
+  // - `null`: No check was performed, because the scheme does not support Payer
+  // Name Verification or no account holder name was provided.
   payer_name_verification_result: `${BankDetailsLookupPayerNameVerificationResult}` | null;
 };
 
@@ -632,11 +633,13 @@ export enum BillingRequestActionBankAuthorisationAdapter {
   OpenBankingGatewayAis = 'open_banking_gateway_ais',
   BankidAis = 'bankid_ais',
   BankPayRecurring = 'bank_pay_recurring',
+  Ais = 'ais',
 }
 
 export enum BillingRequestActionBankAuthorisationAuthorisationType {
   Payment = 'payment',
   Mandate = 'mandate',
+  Ais = 'ais',
 }
 
 /** Type for a billingrequestactioncollectcustomerdetails resource. */
@@ -2448,7 +2451,7 @@ export enum BillingRequestWithActionPurposeCode {
 
 /** Type for a billingrequestwithactionbankauthorisations resource. */
 export type BillingRequestWithActionBankAuthorisations = {
-  // Type of authorisation, can be either 'mandate' or 'payment'.
+  // Type of authorisation, can be 'mandate', 'payment' or 'ais'.
   authorisation_type?: `${BillingRequestWithActionBankAuthorisationsAuthorisationType}`;
 
   // Fixed timestamp
@@ -2513,6 +2516,7 @@ export type BillingRequestWithActionBankAuthorisations = {
 export enum BillingRequestWithActionBankAuthorisationsAuthorisationType {
   Mandate = 'mandate',
   Payment = 'payment',
+  Ais = 'ais',
 }
 
 /** Type for a billingrequestwithactionbankauthorisationslinks resource. */
@@ -2875,11 +2879,13 @@ export enum BillingRequestWithActionBillingRequestsActionBankAuthorisationAdapte
   OpenBankingGatewayAis = 'open_banking_gateway_ais',
   BankidAis = 'bankid_ais',
   BankPayRecurring = 'bank_pay_recurring',
+  Ais = 'ais',
 }
 
 export enum BillingRequestWithActionBillingRequestsActionBankAuthorisationAuthorisationType {
   Payment = 'payment',
   Mandate = 'mandate',
+  Ais = 'ais',
 }
 
 /** Type for a billingrequestwithactionbillingrequestsactioncollectcustomerdetails resource. */

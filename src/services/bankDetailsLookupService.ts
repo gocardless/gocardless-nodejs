@@ -12,7 +12,7 @@ interface BankDetailsLookupListResponse extends Types.APIResponse {
 
 interface BankDetailsLookupCreateRequest {
   // The account holder name associated with the account number (if available). If
-  // provided and the country code is GB, a payer name verification will be
+  // provided for a UK or Eurozone bank account, Payer Name Verification is
   // performed.
 
   account_holder_name?: string;
