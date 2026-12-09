@@ -123,7 +123,7 @@ GoCardless supports webhooks, allowing you to receive real-time notifications wh
 The client allows you to validate that a webhook you receive is genuinely from GoCardless, and to parse it into `Event` objects which are easy to work with:
 
 ```typescript
-import { webhooks } from 'gocardless-nodejs';
+import * as webhooks from 'gocardless-nodejs/webhooks';
 
 // When you create a webhook endpoint, you can specify a secret. When GoCardless sends
 // you a webhook, it will sign the body using that secret. Since only you and GoCardless
@@ -131,8 +131,9 @@ import { webhooks } from 'gocardless-nodejs';
 // from GoCardless.
 const webhookEndpointSecret = process.env.GOCARDLESS_WEBHOOK_ENDPOINT_SECRET;
 
-// In your webhook handler (e.g. Express route)
-app.post('/webhooks', (req, res) => {
+// In your webhook handler (e.g. Express route). The body must be the raw request body,
+// so mount express.raw() on this route rather than express.json()
+app.post('/webhooks', express.raw({ type: 'application/json' }), (req, res) => {
   try {
     const events = webhooks.parse(
       req.body,
@@ -149,6 +150,7 @@ app.post('/webhooks', (req, res) => {
     if (e.name === 'InvalidSignatureError') {
       // The webhook doesn't appear to be genuinely from GoCardless
       res.status(498).end();
+      return;
     }
     throw e;
   }
