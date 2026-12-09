@@ -73,6 +73,15 @@ function parseWithMeta(body: crypto.BinaryLike, webhookSecret: string, signature
  *   by the `Webhook-Signature` header.
  */
 function verifySignature(body: crypto.BinaryLike, webhookSecret: string, signatureHeader: string) {
+  if (!webhookSecret) {
+    throw new Error('webhookSecret must not be empty');
+  }
+
+  if (typeof signatureHeader !== 'string') {
+    // A missing `Webhook-Signature` header is undefined, and Buffer.from throws on it
+    throw new InvalidSignatureError();
+  }
+
   const bufferDigest = crypto.createHmac('sha256', webhookSecret).update(body).digest();
   const bufferSignatureHeader = Buffer.from(signatureHeader, 'hex');
 

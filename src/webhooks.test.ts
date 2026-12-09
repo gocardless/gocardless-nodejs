@@ -1,3 +1,4 @@
+const { createHmac } = require('crypto');
 const fs = require('fs');
 const webhook = require('./webhooks');
 
@@ -30,5 +31,19 @@ describe('.parse', () => {
     const badSignatureHeader = 'NOTVERYCONVINCING';
 
     expect(() => webhook.parse(requestBody, webhookSecret, badSignatureHeader)).toThrow(webhook.InvalidSignatureError);
+  });
+
+  test('throws InvalidSignatureError when the signature header is missing', () => {
+    expect(() => webhook.parse(requestBody, webhookSecret, undefined)).toThrow(webhook.InvalidSignatureError);
+  });
+
+  test('throws InvalidSignatureError when the signature header is non-ASCII', () => {
+    expect(() => webhook.parse(requestBody, webhookSecret, 'caf\u00e9')).toThrow(webhook.InvalidSignatureError);
+  });
+
+  test('throws when the webhook secret is empty', () => {
+    const forgedSignatureHeader = createHmac('sha256', '').update(requestBody).digest('hex');
+
+    expect(() => webhook.parse(requestBody, '', forgedSignatureHeader)).toThrow('webhookSecret must not be empty');
   });
 });
