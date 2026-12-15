@@ -38,6 +38,9 @@ interface BankAuthorisationCreateRequest {
   // query parameter `id=BRF123`.
   //
   // Defaults to `https://pay.gocardless.com/billing/static/thankyou`.
+  //
+  // Any other query parameters included in the URL are subject to change and are
+  // intended for internal GoCardless use only.
 
   redirect_uri?: string;
 }
