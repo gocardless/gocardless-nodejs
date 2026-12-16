@@ -5460,6 +5460,13 @@ export type MandateImportEntry = {
   // Resources linked to this MandateImportEntry.
   links: MandateImportEntryLinks;
 
+  // The reference of the mandate which was created when the mandate import was
+  // processed.
+  // Use it, together with `links[mandate]`, to match each entry to its new
+  // GoCardless mandate.
+  // `null` if the entry has not been processed successfully.
+  mandate_reference: string | null;
+
   // Per-resource processing errors
   processing_errors: JsonMap | null;
 
