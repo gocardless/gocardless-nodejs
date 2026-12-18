@@ -7517,6 +7517,13 @@ export type ScenarioSimulator = {
   // late failure.
   // - `payment_submitted`: Transitions a payment to `submitted`, without
   // proceeding any further. It must start in the `pending_submission` state.
+  // - `payment_held_for_screening`: Simulates GoCardless pausing a payment
+  // because we need your customer's date of birth. The payment is put on hold
+  // and a `request_for_information_required` event is sent, so you can test how
+  // your integration asks for and submits it. The payment must start in the
+  // `pending_submission` state, and its customer must not already have a date
+  // of birth. Send the date of birth with `POST /customers/{id}/date_of_birth`
+  // to answer the request.
   // - `mandate_activated`: Transitions a mandate through to `activated`, having
   // been submitted to the banks and set up successfully. It must start in the
   // `pending_submission` or `submitted` state. Not compatible with ACH, BECS,
@@ -7584,6 +7591,13 @@ export type ScenarioSimulator = {
   // either the `pending_submission`, `submitted`, or `paid` state.
   // - `refund_returned`: Transitions a refund to `refund_returned`. The refund
   // must start in `pending_submission`.
+  // - `refund_held_for_screening`: Simulates GoCardless pausing a refund
+  // because we need your customer's date of birth. The refund is put on hold
+  // and a `request_for_information_required` event is sent, so you can test how
+  // your integration asks for and submits it. The refund must start in the
+  // `pending_submission` state, and its customer must not already have a date
+  // of birth. Send the date of birth with `POST /customers/{id}/date_of_birth`
+  // to answer the request.
   // - `payout_bounced`: Transitions a payout to `bounced`. It must start in the
   // `paid` state.
   // - `billing_request_fulfilled`: Authorises the billing request, and then
