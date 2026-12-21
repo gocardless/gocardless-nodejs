@@ -5235,6 +5235,8 @@ export type Mandate = {
   // second customer
   // - `pending_submission`: the mandate has not yet been submitted to the
   // customer's bank
+  // - `pending_migration`: the mandate has been migrated to GoCardless and is
+  // waiting submission
   // - `submitted`: the mandate has been submitted to the customer's bank but
   // has not been processed yet
   // - `active`: the mandate has been successfully set up by the customer's bank
@@ -5380,6 +5382,7 @@ export enum MandateStatus {
   Consumed = 'consumed',
   Blocked = 'blocked',
   SuspendedByPayer = 'suspended_by_payer',
+  PendingMigration = 'pending_migration',
 }
 
 /** Type for a mandateimport resource. */
