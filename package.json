@@ -105,7 +105,7 @@
     "build:package-markers": "cp dist-esm-package.json dist/esm/package.json && cp dist-cjs-package.json dist/cjs/package.json"
   },
   "dependencies": {
-    "got": "^16.2.0",
+    "got": "^16.3.2",
     "uuid": "^14.0.3",
     "qs": "^6.17.1"
   },
@@ -119,7 +119,7 @@
     "eslint-plugin-prettier": "^5.5.7",
     "jest": "^30.5.2",
     "nock": "^13.5.6",
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.3",
     "prettier-eslint": "^17.1.3",
     "prettier-eslint-cli": "^9.2.1",
     "ts-jest": "29.4.15",
